@@ -3,37 +3,36 @@ public class ExamenSebastian
 {
     public static void Main() 
     {
-        const string MsgOut = "Los numeros divisores de {0} son : ";
-        const string MsgInput = "Introduce un numero (0 para salir)";
-        const string MsgKo = "Programa finalizado....";
+        const string MsgInput = "Introduce el numero secreto del nivel: ";
+        const string MsgInputError = "El numero introducido no es correcto ";
         const string Space = " ";
-        int userNum ;
+        const string MsgDoor = "Se han generado {0} puertas.";
 
-        do
+        var random = new Random();
+        int userInput;
+        int portGenerate = random.Next(5, 15);
+        bool validateNum = true;
+
+        Console.WriteLine(MsgInput);
+        validateNum = Int32.TryParse(Console.ReadLine(), out userInput);
+
+        if (validateNum && userInput != 0)
         {
-            
-                Console.WriteLine(MsgInput);
-                userNum = Convert.ToInt32(Console.ReadLine());
-            if (userNum != 0)
+            Console.WriteLine(MsgDoor, portGenerate);
+            Console.Write("Puedes abrir las puertas : ");
+            for (int i = userInput; i < portGenerate+1; i++)
             {
-                Console.Write(MsgOut, userNum);
-                for (int i = 1; i < userNum + 1; i++)
-                {
-                    if (userNum % i == 0)
-                    {
-                        Console.Write(i);
-                        Console.Write(Space);
-                    }
-
-                }
-                Console.WriteLine("");
-            }
-            else
-            {
-                Console.WriteLine(MsgKo);
+                    Console.Write(i);
+                  Console.Write(Space);
+                    i = i + i;
+                    i = i - 1;
+                
             }
         }
-        while (userNum != 0);
+        else
+        {
+            Console.WriteLine(MsgInputError);
+        }
 
     }
 }
