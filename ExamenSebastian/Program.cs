@@ -3,57 +3,37 @@ public class ExamenSebastian
 {
     public static void Main() 
     {
-        const string Trap = "Trap found: -1 life";
-        const string MsgKo = "You´ve lost !";
-        const string MsgOk = "You´ve won !";
-        const string MsgInto = "Run....";
+        const string MsgOut = "Los numeros divisores de {0} son : ";
+        const string MsgInput = "Introduce un numero (0 para salir)";
+        const string MsgKo = "Programa finalizado....";
+        const string Space = " ";
+        int userNum ;
 
-        int lives = 3;
-        int coins = 0;
-        int trapRandom;
-        int coinRandom;
-
-
-        var random = new Random();
-
-        bool flag = true;
-        while (flag)
+        do
         {
             
-            trapRandom = random.Next(1, 3);
-            coinRandom = random.Next(1, 4);
-            Console.WriteLine();
-            if (lives != 0)
+                Console.WriteLine(MsgInput);
+                userNum = Convert.ToInt32(Console.ReadLine());
+            if (userNum != 0)
             {
-                if (coins == 5)
+                Console.Write(MsgOut, userNum);
+                for (int i = 1; i < userNum + 1; i++)
                 {
-                    Console.WriteLine(MsgOk);
-                    flag = false;
-                }
-                else if (trapRandom == 2)
-                {
-                    Console.WriteLine(MsgInto);
-                    lives = lives - 1;
-                    Console.WriteLine(Trap);
-                    Console.WriteLine($"Lives : {lives}");
-                }
-                else if (coinRandom == 1)
-                {
-                    Console.WriteLine(MsgInto);
+                    if (userNum % i == 0)
+                    {
+                        Console.Write(i);
+                        Console.Write(Space);
+                    }
 
-                    coins = coins + 1;
-
-                    Console.WriteLine($"Coin found : {coins}");
                 }
-                
+                Console.WriteLine("");
             }
             else
             {
                 Console.WriteLine(MsgKo);
-                 flag = false;
             }
         }
-
+        while (userNum != 0);
 
     }
 }
