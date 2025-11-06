@@ -7,6 +7,7 @@ public class ExamenSebastian
         const string MsgInputError = "El numero introducido no es correcto ";
         const string Space = " ";
         const string MsgDoor = "Se han generado {0} puertas.";
+        const string MsgResult = "Puedes abrir las puertas : ";
 
         var random = new Random();
         int userInput;
@@ -18,16 +19,19 @@ public class ExamenSebastian
 
         if (validateNum && userInput != 0)
         {
+            Console.WriteLine("----> Estas dentro de if");
             Console.WriteLine(MsgDoor, portGenerate);
-            Console.Write("Puedes abrir las puertas : ");
+            Console.Write(MsgResult);
             for (int i = userInput; i < portGenerate+1; i++)
             {
-                    Console.Write(i);
+                Console.WriteLine("----> Has entrado al bucle ");
+                  Console.Write(i);
                   Console.Write(Space);
                     i = i + i;
                     i = i - 1;
                 
             }
+            Console.WriteLine("----> Has salido del bucle");
         }
         else
         {
